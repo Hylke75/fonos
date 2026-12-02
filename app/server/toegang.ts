@@ -13,7 +13,7 @@ import { randomInt } from 'node:crypto'
 import type { Context, Next } from 'hono'
 import { getCookie, setCookie } from 'hono/cookie'
 import { COOKIE, gebruikerBijToken, type Gebruiker } from './auth.ts'
-import { get, run } from './db.ts'
+import { get, instellingen, run } from './db.ts'
 import { gelijk, hashToken, nieuwToken } from './geheimen.ts'
 import { isHttps } from './verzoek.ts'
 
@@ -163,6 +163,8 @@ export async function toegang(c: Context, next: Next) {
       return next()
     }
     if (g) return next()
+    // Koppelen tijdelijk uitgezet in Instellingen → Beveiliging: dan mag elke tablet (zoals vóór de securityreview).
+    if (!(await instellingen()).kiosk_koppeling_verplicht) return next()
     return c.json({ fout: 'Deze tablet is niet gekoppeld als kiosk. Vraag een medewerker om hem te koppelen.', code: 'niet_gekoppeld' }, 401)
   }
   if (!g) return c.json({ fout: 'Niet ingelogd' }, 401)

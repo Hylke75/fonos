@@ -7,6 +7,7 @@ import { gebruiker, kiosk as kioskVan, KIOSK_COOKIE, kioskBijToken, koppel } fro
 import { rem } from '../rem.ts'
 import { clientIp } from '../verzoek.ts'
 import { GebruikersFout } from '../fouten.ts'
+import { instellingen } from '../db.ts'
 import { album, artiest, beschikbaarheid, home, keuzehulp, kioskConfig, ookLuisteren, verrasMe, zoekCatalogus } from '../catalogus.ts'
 import { meldAan as wachtAan, meldAf as wachtAf, wachtStatus } from '../wachtlijst.ts'
 import { stuurPush } from '../push.ts'
@@ -25,9 +26,10 @@ const bezoeker = (c: Context) => {
   return t ? { ...BEZOEKER, naam: `${BEZOEKER.naam} (${t})` } : BEZOEKER
 }
 
-/** Rem per kiosk (of per ingelogde gebruiker): een tablet die op hol slaat, kan de bar niet platleggen. */
+/** Rem per kiosk (of per ingelogde gebruiker, of per IP-adres als koppelen uit staat): een tablet die op hol slaat,
+ *  kan de bar niet platleggen. */
 async function remKiosk(c: Context, soort: string, max: number, minuten: number) {
-  const wie = kioskVan(c)?.naam ?? `gebruiker:${gebruiker(c)?.id}`
+  const wie = kioskVan(c)?.naam ?? (gebruiker(c) ? `gebruiker:${gebruiker(c)!.id}` : `ip:${clientIp(c) ?? 'onbekend'}`)
   if (!(await rem(`${soort}:${wie}`, max, minuten))) throw new GebruikersFout('Even rustig aan: probeer het over een paar minuten opnieuw.', 429)
 }
 
@@ -36,7 +38,7 @@ const num = (v?: string) => (v && /^\d+$/.test(v) ? Number(v) : undefined)
 kiosk.get('/config', async (c) => {
   // Is deze tablet gekoppeld (of is er een medewerker ingelogd)? Zo niet, dan vraagt de kiosk om een koppelcode.
   const k = await kioskBijToken(getCookie(c, KIOSK_COOKIE))
-  const gekoppeld = !!k || !!(await gebruikerBijToken(getCookie(c, COOKIE)))
+  const gekoppeld = !!k || !!(await gebruikerBijToken(getCookie(c, COOKIE))) || !(await instellingen()).kiosk_koppeling_verplicht
   return c.json({ ...(await kioskConfig()), gekoppeld, kiosk_naam: k?.naam ?? null })
 })
 

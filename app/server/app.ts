@@ -10,6 +10,7 @@ import { COOKIE, gebruikerBijToken } from './auth.ts'
 import { gebruiker, kiosk as kioskVan, toegang } from './toegang.ts'
 import { GebruikersFout, referentie } from './fouten.ts'
 import { rem } from './rem.ts'
+import { clientIp } from './verzoek.ts'
 import { csrf } from 'hono/csrf'
 import { HTTPException } from 'hono/http-exception'
 import { tik, tikTerloops } from './planner.ts'
@@ -58,7 +59,7 @@ app.onError(async (e, c) => {
  *  De tekst komt uit de browser en is dus niet te vertrouwen: hij gaat naar Beheer → Status, nooit in een e-mail. */
 app.post('/api/fout', async (c) => {
   const k = kioskVan(c), g = gebruiker(c)
-  const bron = k ? `kiosk:${k.naam}` : `gebruiker:${g?.id}`
+  const bron = k ? `kiosk:${k.naam}` : g ? `gebruiker:${g.id}` : `ip:${clientIp(c) ?? 'onbekend'}`
   if (!(await rem(`fout:${bron}`, 60, 60))) return c.json({ ok: false }, 429)
   const b = await c.req.json<{ bericht?: string; bron?: string; stack?: string; pagina?: string }>().catch(() => ({} as any))
   const bericht = String(b.bericht ?? '').slice(0, 500)

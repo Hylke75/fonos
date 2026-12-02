@@ -49,6 +49,7 @@ const GROEPEN: { naam: string; velden: Veld[] }[] = [
   ] },
   { naam: 'Beveiliging (IT-beleid B&G)', velden: [
     { k: 'tweestaps', label: 'Tweestapsverificatie (code uit een authenticator-app)', soort: 'keuze', opties: [['iedereen', 'Verplicht voor iedereen'], ['beheerders', 'Verplicht voor beheerders'], ['uit', 'Niet verplicht']], uitleg: 'IT-beleid 6.1: alleen een wachtwoord is niet afdoende. Inloggen via Google telt al als tweestaps.' },
+    { k: 'kiosk_koppeling_verplicht', label: 'Alleen gekoppelde tablets mogen een draaitafel kiezen en aanvragen', soort: 'bool', uitleg: 'Securityreview R1. Uit = elke browser kan de kiosk gebruiken (alleen om te testen). Zet dit vóór de opening aan en koppel de tablets in Status → Kiosktablets.' },
     { k: 'wachtwoord_inloggen', label: 'Inloggen met e-mail en wachtwoord toestaan', soort: 'bool', uitleg: 'Uit = alleen inloggen via Google (de IDP). Kan pas uit als inloggen via Google is ingesteld.' },
     { k: 'beheer_meldingen_adres', label: 'Extra adressen voor storingsmeldingen', soort: 'tekst', uitleg: 'IT-beleid 6.2: naast alle beheerders, bijvoorbeeld de Topdesk-mailbox. Meerdere adressen met komma’s.' },
     { k: 'aanmeldingen_bewaar_dagen', label: 'Log van aanmeldingen bewaren (dagen)', soort: 'getal', uitleg: '0 = niet automatisch verwijderen.' },
