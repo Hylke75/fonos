@@ -1048,6 +1048,7 @@ beheer.get('/status', alleenBeheerder, async (c) => {
     // Waarschuwingen over de inrichting (securityreview): wat in de omgeving nog moet worden ingesteld.
     inrichting: {
       geheimen_versleuteld: versleutelingAan(),
+      kiosk_koppeling: !!(await instellingen()).kiosk_koppeling_verplicht,
       cron_geheim: !!process.env.CRON_SECRET,
       basis_url: !!process.env.FONOS_BASIS_URL || !!process.env.VERCEL_PROJECT_PRODUCTION_URL,
       google_login: googleAan(),

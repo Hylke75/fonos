@@ -59,6 +59,10 @@ koppelcode (30 minuten geldig, één keer te gebruiken). De tablet opent de link
 code in op het scherm "Kies je draaitafel". De tablet krijgt een cookie (httpOnly, SameSite=Strict, 400 dagen).
 Ontkoppelen kan op dezelfde plek; een verloren of gestolen tablet is daarmee direct uitgesloten.
 
+Om de app te testen kan het koppelen tijdelijk uit: Instellingen → Beveiliging → *Alleen gekoppelde tablets mogen een
+draaitafel kiezen en aanvragen*. Dan kan elke browser de kiosk gebruiken (met een rem per IP-adres), zoals vóór de
+review. Beheer → Status waarschuwt zolang het uit staat. **Vóór de opening weer aanzetten.** Standaard staat het aan.
+
 ## Nog open (organisatorisch, niet in de code op te lossen)
 
 Uit de review blijven deze punten bij de organisatie; de code is erop voorbereid waar dat kan:

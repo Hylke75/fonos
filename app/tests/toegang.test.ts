@@ -125,6 +125,20 @@ test('kiosk koppelen: alleen met een geldige, eenmalige code; daarna mag de tabl
   assert.ok([400, 429].includes((await vraag('/api/kiosk/koppelen', { body: { code: 'BBBBBBBB' } })).status))
 })
 
+test('koppelen tijdelijk uit (instelling): dan mag elke tablet, en standaard staat het aan', async () => {
+  const { STANDAARD_INSTELLINGEN } = await import('../server/db.ts')
+  assert.equal(STANDAARD_INSTELLINGEN.kiosk_koppeling_verplicht, true, 'veilige standaard')
+  assert.equal((await vraag('/api/kiosk/speler', { body: { platenspeler: 2 } })).status, 401)
+  await zetInstelling('kiosk_koppeling_verplicht', false)
+  try {
+    assert.equal((await vraag('/api/kiosk/config')).data.gekoppeld, true)
+    const s = await vraag('/api/kiosk/speler', { body: { platenspeler: 2 } })
+    assert.equal(s.status, 200)
+    await vraag('/api/kiosk/speler/vrijgeven', { body: { platenspeler: 2, sessie: s.data.sessie } })
+  } finally { await zetInstelling('kiosk_koppeling_verplicht', true) }
+  assert.equal((await vraag('/api/kiosk/speler', { body: { platenspeler: 2 } })).status, 401)
+})
+
 test('cron: zonder CRON_SECRET niemand, met het geheim wel (R7)', async () => {
   assert.equal((await vraag('/api/cron')).status, 401)
   process.env.CRON_SECRET = 'cron-geheim-voor-de-test'

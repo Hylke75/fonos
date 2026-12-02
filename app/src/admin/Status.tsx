@@ -58,6 +58,7 @@ export function Status() {
             {s.inrichting && <>
               {regel('CRON_SECRET', s.inrichting.cron_geheim ? 'ingesteld' : 'ontbreekt: de nachtelijke cron wordt geweigerd', !s.inrichting.cron_geheim)}
               {regel('FONOS_GEHEIM_SLEUTEL', s.inrichting.geheimen_versleuteld ? 'ingesteld (geheimen versleuteld)' : 'ontbreekt: geheimen staan leesbaar in de database', !s.inrichting.geheimen_versleuteld)}
+              {regel('Kiosktablets koppelen', s.inrichting.kiosk_koppeling ? 'verplicht' : 'UIT: elke browser kan de kiosk gebruiken (alleen om te testen)', !s.inrichting.kiosk_koppeling)}
               {regel('Adres van de app', s.inrichting.basis_url ? 'ingesteld' : 'ontbreekt (FONOS_BASIS_URL)', !s.inrichting.basis_url)}
               {regel('Inloggen via Google', s.inrichting.google_login ? 'aan' : 'nog niet ingesteld')}
             </>}
